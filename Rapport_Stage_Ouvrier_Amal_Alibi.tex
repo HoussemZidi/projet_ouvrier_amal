@@ -1,0 +1,607 @@
+\documentclass[12pt,a4paper]{report}
+
+% ============================================================
+% Rapport de stage ouvrier — Amal Alibi — Tunisie Telecom
+% Compilation recommandée : pdfLaTeX (deux compilations)
+% Les mentions [À compléter] doivent être personnalisées.
+% ============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{lastpage}
+
+\geometry{top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm}
+\onehalfspacing
+\setlength{\parindent}{0.7cm}
+\setlength{\parskip}{0.25em}
+\setlist[itemize]{leftmargin=1.1cm,itemsep=0.2em}
+
+\definecolor{ttblue}{HTML}{0056A6}
+\definecolor{ttdark}{HTML}{003B73}
+\definecolor{ttyellow}{HTML}{FFD200}
+\definecolor{lightgray}{HTML}{F3F6F9}
+\definecolor{textgray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ttblue,
+  urlcolor=ttblue,
+  pdftitle={Rapport de stage ouvrier — Amal Alibi},
+  pdfauthor={Amal Alibi}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{ttdark}}
+  {\filleft\Large\chaptername\ \thechapter}
+  {0.5ex}
+  {\titlerule[1.5pt]\vspace{1ex}\Huge}
+
+\titleformat{\section}
+  {\Large\bfseries\color{ttblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{ttdark}}{\thesubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Rapport de stage ouvrier}
+\fancyhead[R]{\small Amal Alibi}
+\fancyfoot[L]{\small Tunisie Telecom}
+\fancyfoot[R]{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Cadre vide réservé à une future capture d'écran.
+% Exemple : \capturevide{Titre de la capture}{6cm}
+\newcommand{\capturevide}[2]{%
+  \begin{figure}[H]
+    \centering
+    \fbox{\begin{minipage}[c][#2][c]{0.88\textwidth}
+      \centering
+      \color{textgray}\textit{Emplacement réservé : #1}\\[0.4cm]
+      \small Insérer la capture d'écran ici.
+    \end{minipage}}
+    \caption{#1}
+  \end{figure}
+}
+
+\begin{document}
+
+% ======================== PAGE 1 =============================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ttblue] (current page.north west) rectangle ([yshift=-5.3cm]current page.north east);
+    \fill[ttyellow] ([yshift=-5.3cm]current page.north west) rectangle ([yshift=-5.6cm]current page.north east);
+  \end{tikzpicture}
+
+  \begin{center}
+    \vspace*{0.6cm}
+    {\color{white}\Large \textbf{[Nom de l'établissement universitaire]}}\\[0.25cm]
+    {\color{white}\large [Département / Filière]}\\[2.8cm]
+
+    {\Huge\bfseries\color{ttdark} RAPPORT DE STAGE OUVRIER}\\[0.6cm]
+    {\LARGE\bfseries Développement d'un comparateur intelligent\\[0.2cm]
+    des offres Internet}\\[0.8cm]
+    {\Large \textbf{TT Smart Choice}}\\[1.2cm]
+
+    \begin{tabular}{>{\bfseries}rl}
+      Réalisé par : & Amal Alibi \\
+      Organisme d'accueil : & Tunisie Telecom \\
+      Période du stage : & [À compléter] \\
+      Encadrant professionnel : & [À compléter] \\
+      Encadrant académique : & [À compléter] \\
+      Année universitaire : & 2025--2026
+    \end{tabular}
+
+    \vfill
+    \begin{tikzpicture}
+      \node[draw=ttblue,very thick,rounded corners=8pt,minimum width=5cm,minimum height=1.5cm,
+      fill=lightgray,text=ttblue,font=\Large\bfseries] {TUNISIE TELECOM};
+    \end{tikzpicture}
+    \vspace*{0.7cm}
+  \end{center}
+\end{titlepage}
+
+% ======================== PAGE 2 =============================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Au terme de ce stage ouvrier effectué au sein de \textbf{Tunisie Telecom}, je tiens à exprimer ma profonde gratitude à toutes les personnes qui ont contribué à son bon déroulement et qui m'ont permis de découvrir le fonctionnement concret d'une grande entreprise tunisienne du secteur des télécommunications.
+
+Je remercie tout particulièrement mon encadrant professionnel, \textbf{[Nom de l'encadrant à compléter]}, pour son accueil, sa disponibilité, ses conseils et la confiance qu'il m'a accordée. Son accompagnement m'a aidée à comprendre les exigences du milieu professionnel, à organiser mon travail et à progresser dans la réalisation du projet qui m'a été confié.
+
+J'adresse également mes remerciements à l'ensemble du personnel de Tunisie Telecom rencontré pendant cette période. Les échanges avec les membres de l'équipe ont été très enrichissants. Leur sens du partage, leur patience et leurs explications m'ont permis d'avoir une vision plus précise des métiers, des services et des contraintes liés à la fourniture d'un accès Internet.
+
+Je remercie aussi les enseignants et les responsables de \textbf{[Nom de l'établissement]} pour la formation reçue et pour l'organisation de ce stage. Les connaissances acquises au cours de mon cursus ont constitué une base essentielle pour aborder les aspects techniques du projet.
+
+Enfin, je remercie ma famille et mes proches pour leur soutien et leurs encouragements tout au long de cette expérience. Ce stage représente une étape importante dans mon parcours, car il m'a permis de mettre en pratique mes acquis, de développer mon autonomie et de mieux définir mes objectifs professionnels.
+
+\vfill
+\begin{flushright}
+  \textit{Amal Alibi}
+\end{flushright}
+\clearpage
+
+% ======================== PAGE 3 =============================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce rapport présente le stage ouvrier réalisé par \textbf{Amal Alibi} au sein de \textbf{Tunisie Telecom}. Cette immersion avait pour objectif principal de découvrir l'environnement professionnel d'un opérateur de télécommunications, de comprendre l'organisation du travail et de participer à la réalisation d'une solution numérique répondant à un besoin concret.
+
+Le projet développé, intitulé \textbf{TT Smart Choice}, est un comparateur intelligent d'offres Internet. Il vise à faciliter le choix du client face à la diversité des technologies, des débits et des tarifs. L'utilisateur répond à un questionnaire portant sur son budget, le nombre de personnes et d'appareils connectés, ses usages principaux et sa priorité. Un moteur de recommandation analyse ensuite ces réponses, estime le débit nécessaire et propose l'offre la plus adaptée, accompagnée de deux alternatives.
+
+La solution repose sur une interface web responsive réalisée en HTML, CSS et JavaScript, un traitement serveur en PHP et une base de données MySQL. Un mode de démonstration local permet également au site de rester fonctionnel lorsque la base n'est pas disponible. Le projet comprend un catalogue, un tableau comparatif, une estimation de consommation, une foire aux questions et un formulaire de contact.
+
+Cette expérience m'a permis de consolider mes compétences techniques, mais aussi de développer des qualités essentielles telles que la communication, la rigueur, l'autonomie et la gestion du temps.
+
+\textbf{Mots-clés :} stage ouvrier, Tunisie Telecom, Internet, comparateur, application web, PHP, MySQL, recommandation.
+
+\section*{Abstract}
+This report describes a work-placement internship completed at Tunisie Telecom. The main assignment was the design and development of TT Smart Choice, a web-based tool that recommends an Internet offer according to the customer's budget, household size, connected devices and digital habits. The solution combines a responsive interface, a PHP recommendation engine and optional MySQL storage. This experience improved both technical and professional skills.
+
+\textbf{Keywords:} internship, telecommunications, Internet offer, comparison tool, web development.
+\clearpage
+
+% ======================== PAGE 4 =============================
+\tableofcontents
+\thispagestyle{fancy}
+\clearpage
+
+% ======================== PAGE 5 =============================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+Le stage ouvrier constitue une première immersion structurée dans la vie d'une entreprise. Il permet à l'étudiant de dépasser le cadre théorique des cours pour observer les méthodes de travail, les relations entre les services et les responsabilités associées à une activité professionnelle. Cette expérience est particulièrement importante dans le domaine des technologies, où les besoins des utilisateurs et les solutions proposées évoluent rapidement.
+
+J'ai effectué mon stage au sein de Tunisie Telecom, opérateur majeur du secteur des télécommunications en Tunisie. Le choix de cette entreprise s'explique par son rôle dans le développement des infrastructures numériques du pays et par la diversité des services qu'elle propose aux particuliers comme aux professionnels. Le stage m'a donné l'occasion de m'intéresser plus précisément à la présentation et au choix des offres d'accès à Internet.
+
+Pour un client, comparer plusieurs abonnements n'est pas toujours une tâche simple. Le prix ne constitue pas le seul critère : il faut aussi considérer la technologie disponible, le débit, la stabilité, le nombre d'utilisateurs, les appareils connectés et les usages comme le streaming, les jeux en ligne ou le télétravail. Une offre trop limitée peut entraîner une expérience insatisfaisante, alors qu'une offre surdimensionnée peut représenter une dépense inutile.
+
+C'est dans ce contexte que s'inscrit \textbf{TT Smart Choice}. La problématique retenue est la suivante : \textit{comment guider simplement un client vers une offre Internet cohérente avec ses besoins réels, tout en lui expliquant les raisons de cette recommandation ?}
+
+Le rapport commence par présenter Tunisie Telecom et le cadre du stage. Il expose ensuite l'analyse du besoin, la conception et la réalisation du projet. Enfin, il présente les tests, les compétences acquises, les difficultés rencontrées et le bilan de cette expérience.
+\clearpage
+
+% ======================== PAGE 6 =============================
+\chapter{Présentation de Tunisie Telecom}
+\section{Aperçu général}
+
+Tunisie Telecom est un opérateur tunisien de télécommunications qui fournit des services de téléphonie fixe et mobile, d'accès à Internet et de transmission de données. Son activité s'adresse à plusieurs catégories de clients : particuliers, entreprises, administrations et opérateurs partenaires. L'entreprise participe ainsi au fonctionnement quotidien des communications et à la transformation numérique des organisations.
+
+Le secteur des télécommunications se caractérise par des exigences élevées de disponibilité, de qualité et de sécurité. Un opérateur doit gérer des infrastructures techniques, assurer le déploiement des services, accompagner les clients et faire évoluer ses offres en fonction des nouveaux usages. L'augmentation de la consommation vidéo, du télétravail et des objets connectés renforce notamment la demande en débit et en stabilité.
+
+\section{Principales activités}
+
+Les domaines d'activité peuvent être regroupés de la manière suivante :
+
+\begin{itemize}
+  \item la téléphonie fixe et les services associés ;
+  \item la téléphonie mobile et les services de données ;
+  \item l'accès à Internet par différentes technologies ;
+  \item les solutions destinées aux entreprises et aux institutions ;
+  \item l'exploitation, la maintenance et l'évolution des réseaux ;
+  \item l'assistance commerciale et technique aux clients.
+\end{itemize}
+
+Le projet réalisé pendant ce stage concerne principalement la relation entre les offres Internet et les besoins du client. Il ne remplace pas l'expertise d'un conseiller ni une vérification technique d'éligibilité. Il constitue plutôt un outil d'orientation permettant au visiteur de mieux comprendre les critères de choix avant de poursuivre sa démarche.
+
+\section{Identité visuelle retenue}
+
+Pour assurer une cohérence avec l'univers de l'entreprise, l'interface du projet utilise principalement le bleu, le jaune, le blanc et des gris clairs. La typographie et les composants visuels sont conçus pour être lisibles, modernes et accessibles sur ordinateur comme sur téléphone.
+\clearpage
+
+% ======================== PAGE 7 =============================
+\chapter{Organisation et environnement du stage}
+\section{Structure d'accueil}
+
+Le stage s'est déroulé au sein de \textbf{[Direction, agence ou service à compléter]}, pendant la période allant du \textbf{[date de début]} au \textbf{[date de fin]}. L'encadrement a été assuré par \textbf{[nom et fonction]}. Cette partie devra être adaptée à la structure réellement fréquentée par la stagiaire.
+
+Une entreprise de télécommunications réunit des métiers complémentaires. Les équipes techniques assurent le fonctionnement des réseaux et des systèmes. Les équipes commerciales étudient les besoins et présentent les services. Les équipes de support traitent les demandes et les incidents, tandis que les fonctions administratives organisent les ressources nécessaires. La qualité finale dépend donc de la coordination entre plusieurs intervenants.
+
+\section{Conditions et méthode de travail}
+
+Le projet a été mené selon une démarche progressive. Une première phase a permis de comprendre le besoin et d'identifier les informations utiles au client. La deuxième phase a consisté à préparer l'architecture, les données et les maquettes de l'interface. Le développement a ensuite été réalisé fonctionnalité par fonctionnalité, avec des vérifications régulières.
+
+Les principales étapes de travail ont été les suivantes :
+
+\begin{enumerate}
+  \item analyse du cahier des charges et définition des objectifs ;
+  \item identification des profils d'utilisateurs et des critères ;
+  \item conception de l'interface et du parcours du questionnaire ;
+  \item développement du front-end et du moteur PHP ;
+  \item préparation du schéma MySQL et des données de démonstration ;
+  \item réalisation des tests et corrections ;
+  \item documentation de l'architecture du projet.
+\end{enumerate}
+
+Cette organisation m'a permis de mieux gérer les dépendances entre les tâches. Par exemple, les réponses attendues par le moteur de recommandation devaient correspondre exactement aux valeurs envoyées par le questionnaire. La documentation a également facilité la compréhension du rôle de chaque fichier.
+\clearpage
+
+% ======================== PAGE 8 =============================
+\chapter{Observation du milieu professionnel}
+\section{Communication et collaboration}
+
+Le stage ouvrier ne se limite pas à une production technique. Il permet d'observer les comportements et les règles qui rendent le travail collectif possible. La ponctualité, l'écoute, la clarté des échanges et le respect des procédures sont aussi importants que la maîtrise d'un outil informatique.
+
+Au cours du stage, j'ai appris à présenter l'avancement d'une tâche de manière synthétique, à signaler une difficulté et à demander une validation lorsqu'une décision pouvait modifier le résultat final. J'ai également compris qu'un besoin exprimé de manière générale doit souvent être reformulé sous forme de critères précis avant de commencer le développement.
+
+\section{Qualité de service}
+
+Dans les télécommunications, la satisfaction du client repose sur plusieurs dimensions : disponibilité du service, performance, transparence des informations et rapidité de l'assistance. Une interface claire contribue à cette qualité, car elle réduit l'incertitude et facilite la prise de décision.
+
+Le comparateur doit donc employer un langage compréhensible. Des termes comme débit, Fibre ou ADSL peuvent être familiers pour un technicien mais rester abstraits pour d'autres utilisateurs. Le projet associe ainsi chaque caractéristique à un usage concret : navigation, streaming, visioconférence ou utilisation simultanée de plusieurs appareils.
+
+\section{Sécurité et confidentialité}
+
+Même pour un prototype, il est nécessaire d'adopter de bonnes pratiques. Les entrées reçues par le serveur sont vérifiées, les requêtes de base de données utilisent des instructions préparées et les informations de connexion sont séparées du code. Le projet ne demande pas de données sensibles dans le questionnaire. Le formulaire de contact collecte uniquement les informations nécessaires à une réponse.
+
+Dans une version de production, il faudrait compléter ces mesures par une politique de conservation des données, une protection CSRF, un contrôle anti-spam, une connexion HTTPS et une gestion plus détaillée des autorisations.
+\clearpage
+
+% ======================== PAGE 9 =============================
+\chapter{Présentation du projet TT Smart Choice}
+\section{Contexte et problématique}
+
+Un catalogue d'offres Internet peut présenter de nombreux débits, technologies et tarifs. Le client doit parfois parcourir plusieurs pages et interpréter des informations techniques avant de choisir. Cette situation peut entraîner une hésitation, un abandon du parcours ou une sélection mal adaptée.
+
+TT Smart Choice cherche à transformer cette comparaison en un dialogue simple. Au lieu de demander à l'utilisateur de comprendre immédiatement toutes les offres, le système lui pose quelques questions centrées sur sa vie quotidienne. Les réponses sont ensuite traduites en besoins techniques.
+
+\section{Objectifs fonctionnels}
+
+Le projet poursuit les objectifs suivants :
+
+\begin{itemize}
+  \item réduire le temps nécessaire pour identifier une offre pertinente ;
+  \item simplifier la compréhension des technologies Internet ;
+  \item personnaliser la recommandation selon le budget et les usages ;
+  \item expliquer clairement pourquoi une offre est proposée ;
+  \item présenter des alternatives pour laisser le choix au client ;
+  \item comparer jusqu'à trois offres dans un tableau ;
+  \item estimer la consommation mensuelle associée aux usages ;
+  \item offrir une expérience responsive et accessible.
+\end{itemize}
+
+\section{Public concerné}
+
+La solution s'adresse principalement aux particuliers qui recherchent une connexion pour leur domicile. Elle prend en compte des profils simples : personne seule, petit foyer, famille nombreuse, utilisateur occasionnel ou utilisateur intensif. Une évolution pourrait ajouter des profils professionnels et intégrer une vérification de couverture par adresse.
+
+\section{Limites du prototype}
+
+Les offres et tarifs présents dans la version actuelle sont des données de démonstration. La recommandation constitue une aide au choix et non une confirmation contractuelle. L'éligibilité réelle, les frais, les promotions et les délais doivent être vérifiés auprès des canaux officiels de Tunisie Telecom.
+\clearpage
+
+% ======================== PAGE 10 ============================
+\chapter{Analyse des besoins}
+\section{Besoins fonctionnels}
+
+L'analyse fonctionnelle décrit ce que l'application doit permettre à l'utilisateur de faire. Le visiteur doit pouvoir consulter la page d'accueil, comprendre le fonctionnement du service, compléter le questionnaire, obtenir une recommandation et comparer plusieurs offres. Il doit également pouvoir consulter la FAQ et envoyer une demande de contact.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm}X p{2.2cm}}
+\toprule
+Fonction & Description & Priorité \\
+\midrule
+Questionnaire & Collecter le budget, les usages et la composition du foyer & Haute \\
+Recommandation & Classer les offres et expliquer le meilleur choix & Haute \\
+Comparaison & Afficher deux ou trois offres côte à côte & Haute \\
+Consommation & Estimer un volume mensuel indicatif & Moyenne \\
+Contact & Valider et enregistrer une demande & Moyenne \\
+Responsive & Adapter l'affichage aux écrans courants & Haute \\
+\bottomrule
+\end{tabularx}
+\caption{Synthèse des besoins fonctionnels}
+\end{table}
+
+\section{Besoins non fonctionnels}
+
+L'application doit être rapide, claire et facile à utiliser sans formation. Les couleurs doivent offrir un contraste suffisant et les boutons doivent être facilement identifiables. Les messages d'erreur doivent expliquer l'action attendue. Le code doit rester organisé afin de permettre l'ajout ou la modification d'une offre.
+
+Le système doit aussi rester utilisable en l'absence de MySQL pendant une démonstration locale. Pour répondre à ce besoin, un tableau PHP joue le rôle de source de secours. Cette solution garantit la continuité du prototype, tout en conservant la possibilité d'utiliser une base réelle.
+
+\section{Contraintes}
+
+Les principales contraintes sont le temps limité du stage, l'absence initiale d'une base de données configurée et la nécessité de rendre le résultat présentable sur plusieurs appareils. Il a donc été décidé de construire un produit minimum viable complet, puis de prévoir les améliorations futures dans la documentation.
+\clearpage
+
+% ======================== PAGE 11 ============================
+\chapter{Conception de la solution}
+\section{Architecture générale}
+
+L'application adopte une architecture web légère organisée en quatre parties. La couche de présentation est assurée par la page PHP principale et la feuille de style. La logique d'interaction se trouve dans le fichier JavaScript. Les API PHP traitent les demandes, tandis que les données proviennent de MySQL ou d'un fichier local.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ttblue,rounded corners,minimum width=3.4cm,minimum height=1.1cm,align=center,fill=lightgray},
+  arrow/.style={->,thick,color=ttdark}
+]
+\node[box] (user) {Utilisateur\\Navigateur};
+\node[box,right=1.5cm of user] (front) {Interface\\HTML--CSS--JavaScript};
+\node[box,below=1.3cm of front] (api) {API PHP\\Recommandation / Contact};
+\node[box,left=1.5cm of api] (data) {MySQL ou\\données locales};
+\draw[arrow] (user) -- (front);
+\draw[arrow] (front) -- (api);
+\draw[arrow] (api) -- (data);
+\draw[arrow] (data) -- (api);
+\draw[arrow] (api) -- (front);
+\end{tikzpicture}
+\caption{Architecture simplifiée de TT Smart Choice}
+\end{figure}
+
+\section{Organisation des fichiers}
+
+Le fichier \texttt{index.php} contient les différentes sections visibles. Le fichier \texttt{style.css} gère le design, les animations et le responsive. Le fichier \texttt{app.js} pilote le questionnaire et les requêtes asynchrones. Les fichiers \texttt{recommend.php} et \texttt{contact.php} constituent les points d'entrée serveur. Enfin, \texttt{bootstrap.php} centralise la configuration et l'accès aux offres.
+
+\section{Choix de conception}
+
+La séparation des responsabilités facilite les modifications. Un changement de couleur reste principalement limité au CSS. Une évolution de l'algorithme concerne l'API de recommandation. Une mise à jour des données peut être effectuée dans MySQL sans reconstruire toute l'interface. Cette organisation est adaptée à un prototype et constitue une base pour une architecture plus importante.
+\clearpage
+
+% ======================== PAGE 12 ============================
+\chapter{Conception de la base de données}
+\section{Table des offres}
+
+La table \texttt{offres} stocke les informations utilisées pour le catalogue et la recommandation. Chaque ligne correspond à une offre Internet. Les principaux champs sont présentés ci-dessous.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}p{3cm}p{3cm}X}
+\toprule
+Champ & Type indicatif & Rôle \\
+\midrule
+id & entier & Identifiant unique \\
+nom\_offre & texte & Nom commercial de démonstration \\
+technologie & énumération & ADSL, VDSL ou Fibre \\
+debit & entier & Débit maximal annoncé en Méga \\
+prix & décimal & Prix mensuel \\
+engagement & texte & Durée d'engagement \\
+installation & texte & Information d'installation \\
+ideal\_pour & texte & Profil d'utilisateur ciblé \\
+description & texte & Présentation courte \\
+avantages & JSON & Liste des bénéfices \\
+active & booléen & Visibilité de l'offre \\
+\bottomrule
+\end{tabularx}
+\caption{Structure simplifiée de la table \texttt{offres}}
+\end{table}
+
+\section{Table des contacts}
+
+La table \texttt{contacts} contient le nom, l'adresse électronique, le téléphone, le message et la date de création. Les requêtes d'insertion sont préparées afin de séparer les données des instructions SQL.
+
+\section{Mode de secours}
+
+Lorsque MySQL n'est pas accessible, la fonction centrale charge les offres depuis \texttt{data/offers.php}. Les contacts sont alors enregistrés dans un fichier JSONL local. Chaque ligne représente un objet JSON indépendant. Ce mode est pratique pour la démonstration et les premiers tests, mais une base sécurisée reste préférable pour un déploiement réel.
+
+\section{Évolutions proposées}
+
+Une version future pourrait ajouter des tables pour les technologies, les promotions, les zones d'éligibilité, les profils et l'historique des recommandations. Un espace d'administration permettrait également de modifier les offres sans intervenir directement dans le code ou dans la base.
+\clearpage
+
+% ======================== PAGE 13 ============================
+\chapter{Réalisation de l'interface}
+\section{Page d'accueil}
+
+La page d'accueil présente la proposition de valeur dès les premières secondes : trouver une offre adaptée rapidement. Deux actions sont mises en évidence, commencer la comparaison ou découvrir le catalogue. La section suivante résume le fonctionnement en trois étapes afin de rassurer l'utilisateur avant le questionnaire.
+
+\capturevide{Page d'accueil de TT Smart Choice}{5.8cm}
+
+\section{Principes ergonomiques}
+
+Les cartes utilisent des coins arrondis, des ombres légères et des espacements réguliers. Les boutons principaux utilisent le bleu ou le jaune. La largeur du contenu est limitée pour maintenir une lecture confortable. Des animations discrètes accompagnent l'apparition des sections sans ralentir le parcours.
+
+Le menu devient compact sur les petits écrans. Les grilles de cartes passent progressivement de plusieurs colonnes à une seule colonne. Les champs de formulaire et les boutons occupent une largeur plus importante sur mobile afin de faciliter l'utilisation tactile.
+
+\section{Accessibilité}
+
+La structure emploie des éléments sémantiques comme \texttt{header}, \texttt{nav}, \texttt{main}, \texttt{section} et \texttt{footer}. Les contrôles du menu disposent d'attributs accessibles, tandis que les messages de formulaire utilisent des zones de statut. Une amélioration future pourra compléter la navigation au clavier et effectuer un audit détaillé selon les recommandations WCAG.
+\clearpage
+
+% ======================== PAGE 14 ============================
+\chapter{Questionnaire interactif}
+\section{Organisation du parcours}
+
+Le questionnaire est divisé en six étapes afin de limiter la quantité d'information présentée simultanément. Une barre de progression indique l'avancement. À chaque étape, le système vérifie qu'une réponse a été sélectionnée avant d'autoriser la suite.
+
+Les questions portent sur :
+
+\begin{enumerate}
+  \item le budget mensuel ;
+  \item la technologie recherchée ;
+  \item le nombre de personnes dans le foyer ;
+  \item les usages principaux ;
+  \item le nombre d'appareils connectés simultanément ;
+  \item la priorité entre prix, vitesse, stabilité et volume illimité.
+\end{enumerate}
+
+\capturevide{Étape du questionnaire interactif}{6cm}
+
+\section{Traitement côté navigateur}
+
+JavaScript affiche une seule étape à la fois, met à jour la progression et collecte les valeurs grâce à l'objet \texttt{FormData}. Les usages sont envoyés sous forme de liste, car plusieurs choix sont possibles. À la dernière étape, une requête \texttt{fetch()} transmet un objet JSON à l'API.
+
+Pendant l'analyse, le formulaire est remplacé temporairement par un indicateur de chargement. La réponse du serveur est ensuite convertie en composants visuels. En cas d'erreur, un message est affiché sans recharger toute la page. Cette méthode améliore la fluidité du parcours et conserve le contexte de l'utilisateur.
+\clearpage
+
+% ======================== PAGE 15 ============================
+\chapter{Moteur de recommandation}
+\section{Principe de calcul}
+
+Le moteur transforme les réponses du questionnaire en critères mesurables. Le nombre de personnes et d'appareils fournit une première estimation du débit. Les usages intensifs augmentent cette estimation. Le streaming, la visioconférence, les jeux et les téléchargements ne reçoivent donc pas le même poids qu'une navigation occasionnelle.
+
+Chaque offre reçoit ensuite un score. Le respect du budget ajoute des points, tandis qu'un dépassement important en retire. Un débit égal ou supérieur au besoin est valorisé. La correspondance avec la technologie demandée et avec la priorité choisie modifie également le classement.
+
+On peut représenter le principe par la relation simplifiée suivante :
+
+\[
+S(o)=B(o)+D(o)+T(o)+P(o)
+\]
+
+où \(B\) représente l'adéquation au budget, \(D\) l'adéquation au débit, \(T\) la technologie et \(P\) la priorité du client. L'offre ayant le score le plus élevé est recommandée. Les deux suivantes sont proposées comme alternatives.
+
+\section{Explication du résultat}
+
+Une recommandation utile doit être compréhensible. Le serveur retourne donc les raisons principales du choix : respect du budget, débit adapté, technologie correspondante ou stabilité privilégiée. Cette explication améliore la transparence du système et permet au client de vérifier si la proposition lui paraît cohérente.
+
+\section{Précautions}
+
+L'algorithme actuel est fondé sur des règles déterministes et des coefficients de démonstration. Il ne s'agit pas d'un modèle d'intelligence artificielle entraîné sur des données clients. Avant un usage commercial, les seuils devraient être validés par des spécialistes et testés sur un ensemble représentatif de scénarios.
+\clearpage
+
+% ======================== PAGE 16 ============================
+\chapter{Résultats et comparaison}
+\section{Carte de recommandation}
+
+Après l'analyse, une carte principale affiche le nom de l'offre, son prix, son débit, sa technologie et la durée d'engagement. Un encadré explique les raisons du choix. Une seconde carte montre la consommation mensuelle estimée et le débit conseillé.
+
+\capturevide{Résultat personnalisé et estimation de consommation}{6.2cm}
+
+\section{Offres alternatives}
+
+Deux alternatives sont affichées sous la recommandation. Elles permettent à l'utilisateur de considérer une option moins coûteuse ou plus performante. Le système reste ainsi un outil d'aide à la décision plutôt qu'un mécanisme imposant un choix unique.
+
+\section{Tableau comparatif}
+
+Dans le catalogue, l'utilisateur peut sélectionner jusqu'à trois offres. Le tableau généré compare le prix, le débit, la technologie, l'engagement, l'installation et le profil idéal. Limiter le nombre de colonnes évite un tableau trop large et maintient une comparaison lisible.
+
+\capturevide{Tableau de comparaison des offres}{4.7cm}
+
+Sur mobile, le tableau peut être parcouru horizontalement. Une amélioration possible consisterait à afficher les différences importantes en couleur ou à permettre au client de masquer certaines caractéristiques.
+\clearpage
+
+% ======================== PAGE 17 ============================
+\chapter{Tests et validation}
+\section{Stratégie de test}
+
+Les vérifications ont porté sur la syntaxe PHP, l'accessibilité de la page et le fonctionnement de l'API. Plusieurs profils doivent être testés pour vérifier que le classement évolue de manière logique.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.8cm}X X}
+\toprule
+Scénario & Entrées principales & Résultat attendu \\
+\midrule
+Budget réduit & Une personne, navigation, priorité prix & Offre économique \\
+Famille & 4 à 6 personnes, streaming, plusieurs appareils & Débit intermédiaire ou élevé \\
+Usage intensif & Jeux, téléchargement, plus de cinq appareils & Fibre à haut débit \\
+Stabilité & Télétravail, visioconférence, priorité stabilité & Fibre si demandée et disponible \\
+Validation & Question sans réponse & Message avant de continuer \\
+Contact invalide & Adresse email incorrecte & Rejet avec explication \\
+\bottomrule
+\end{tabularx}
+\caption{Exemples de scénarios fonctionnels}
+\end{table}
+
+\section{Résultats techniques}
+
+Les fichiers PHP ont été contrôlés avec l'analyseur de syntaxe de PHP. Le serveur local a renvoyé un statut HTTP 200 pour la page principale. Un appel réel à l'API avec un profil familial orienté streaming et jeux a produit une recommandation et une estimation de consommation au format JSON.
+
+\section{Tests complémentaires nécessaires}
+
+Avant un déploiement public, il faudrait tester davantage de navigateurs, mesurer les performances, vérifier toutes les tailles d'écran, réaliser un audit d'accessibilité et effectuer des tests de sécurité. Des tests unitaires pourraient valider les scores, tandis que des tests d'intégration contrôleraient le parcours complet depuis le questionnaire jusqu'à l'affichage du résultat.
+
+\capturevide{Exemple de test ou résultat de validation}{4cm}
+\clearpage
+
+% ======================== PAGE 18 ============================
+\chapter{Difficultés rencontrées et solutions}
+\section{Traduction du besoin en règles}
+
+La première difficulté a consisté à transformer des habitudes exprimées en langage courant en besoins techniques. Il n'existe pas une correspondance parfaite entre un usage et un débit, car la qualité dépend aussi du réseau, des appareils et du nombre d'activités simultanées. La solution retenue utilise des seuils explicites et modifiables, adaptés à une démonstration.
+
+\section{Fonctionnement sans MySQL}
+
+L'environnement local ne disposait pas initialement d'un client MySQL opérationnel. Plutôt que de bloquer le développement, une source de données PHP a été ajoutée. La fonction d'accès tente d'abord la base, puis charge automatiquement les données locales. Le même principe est utilisé pour le formulaire de contact avec un fichier JSONL.
+
+\section{Responsive et densité de contenu}
+
+Le catalogue contient plusieurs cartes riches en informations. Sur un petit écran, conserver cinq colonnes aurait rendu les textes illisibles. Des points de rupture CSS réorganisent donc les grilles et ajustent la navigation, les formulaires et les résultats.
+
+\section{Cohérence entre les couches}
+
+Les noms des champs du formulaire doivent correspondre exactement aux clés attendues par PHP. Une différence peut provoquer un échec de validation. La structure a été documentée et les appels ont été testés avec des données réelles pour éviter cette incohérence.
+
+\section{Enseignements}
+
+Ces difficultés ont montré l'intérêt de prévoir des solutions de secours, de tester tôt et de séparer les responsabilités. Elles m'ont également appris qu'un prototype fonctionnel doit clairement indiquer ses limites et distinguer les données de démonstration des informations officielles.
+\clearpage
+
+% ======================== PAGE 19 ============================
+\chapter{Compétences acquises et bilan personnel}
+\section{Compétences techniques}
+
+La réalisation de TT Smart Choice m'a permis de renforcer plusieurs compétences :
+
+\begin{itemize}
+  \item structurer une page avec des éléments HTML sémantiques ;
+  \item créer une interface responsive avec CSS ;
+  \item gérer un formulaire en plusieurs étapes avec JavaScript ;
+  \item échanger des données JSON entre le navigateur et PHP ;
+  \item valider les entrées et construire une réponse API ;
+  \item utiliser PDO et préparer un schéma MySQL ;
+  \item organiser et documenter une application web ;
+  \item effectuer des tests de syntaxe et des appels HTTP.
+\end{itemize}
+
+\section{Compétences humaines}
+
+Le stage m'a également aidée à développer mon autonomie. J'ai appris à diviser une mission en tâches plus petites, à identifier les priorités et à vérifier régulièrement l'avancement. La rédaction de la documentation m'a obligée à expliquer clairement des choix techniques et à adopter le point de vue d'une personne qui découvre le projet.
+
+La communication constitue un autre acquis important. Présenter une difficulté de façon précise permet d'obtenir une réponse plus utile. De même, reformuler un besoin avant de le développer réduit le risque de produire une fonctionnalité qui ne correspond pas aux attentes.
+
+\section{Apport pour mon parcours}
+
+Cette expérience confirme mon intérêt pour le développement de solutions numériques centrées sur l'utilisateur. Elle m'a permis de relier les notions étudiées à un cas concret et de comprendre que la réussite d'un projet dépend autant de la qualité du code que de l'analyse, de l'ergonomie, des tests et de la collaboration.
+\clearpage
+
+% ======================== PAGE 20 ============================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+
+Le stage ouvrier effectué au sein de Tunisie Telecom a constitué une expérience enrichissante sur les plans professionnel, technique et humain. Il m'a permis de découvrir l'environnement d'un opérateur de télécommunications et de mieux comprendre les exigences liées à la qualité de service, à la communication avec le client et à l'organisation du travail.
+
+La mission principale a abouti à la réalisation d'un prototype fonctionnel nommé TT Smart Choice. L'application guide l'utilisateur au moyen d'un questionnaire, analyse ses besoins, estime sa consommation et propose une offre accompagnée d'une explication. Le catalogue, la comparaison, la FAQ et le formulaire de contact complètent ce parcours.
+
+Le projet répond aux objectifs initiaux d'une démonstration, mais plusieurs améliorations sont envisageables. Les offres pourraient être synchronisées avec une source officielle, un module d'administration pourrait faciliter leur mise à jour et une vérification d'éligibilité pourrait tenir compte de l'adresse du client. Le moteur de recommandation pourrait être validé à partir de scénarios métiers plus nombreux. Enfin, des tests automatisés et des protections supplémentaires prépareraient un éventuel déploiement public.
+
+Sur le plan personnel, cette expérience m'a appris à travailler avec méthode, à m'adapter aux contraintes et à documenter mes réalisations. Elle m'a également montré l'importance de concevoir une solution compréhensible et utile, au-delà de sa seule dimension technique.
+
+\section*{Informations à compléter avant le dépôt}
+
+\begin{itemize}
+  \item nom de l'établissement, département et filière ;
+  \item dates exactes du stage ;
+  \item service ou agence d'accueil ;
+  \item noms et fonctions des encadrants ;
+  \item description des observations réellement effectuées ;
+  \item captures d'écran dans les cadres réservés ;
+  \item validation des informations sur l'entreprise et des offres.
+\end{itemize}
+
+\vfill
+\begin{center}
+  \color{ttblue}\rule{0.6\textwidth}{1pt}\\[0.5cm]
+  \textbf{Fin du rapport de stage ouvrier}
+\end{center}
+
+\end{document}

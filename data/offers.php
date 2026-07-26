@@ -1,0 +1,9 @@
+<?php
+return [
+    ['id' => 1, 'nom_offre' => 'Fixe Jdid 20 Méga', 'technologie' => 'ADSL', 'debit' => 20, 'prix' => 29.9, 'engagement' => '12 mois', 'installation' => 'Standard', 'ideal_pour' => 'Navigation et réseaux sociaux', 'description' => 'Une connexion essentielle à prix maîtrisé.', 'avantages' => ['Budget léger', 'Internet illimité', 'Assistance technique']],
+    ['id' => 2, 'nom_offre' => 'Rapido 50 Méga', 'technologie' => 'VDSL', 'debit' => 50, 'prix' => 44.9, 'engagement' => '12 mois', 'installation' => 'Standard', 'ideal_pour' => 'Familles et streaming HD', 'description' => 'Le bon équilibre entre vitesse et budget.', 'avantages' => ['Streaming HD', 'Multi-appareils', 'Internet illimité']],
+    ['id' => 3, 'nom_offre' => 'Fibre 100 Méga', 'technologie' => 'Fibre', 'debit' => 100, 'prix' => 59.9, 'engagement' => '12 mois', 'installation' => 'Fibre incluse', 'ideal_pour' => 'Télétravail et divertissement', 'description' => 'Une fibre fluide pour tous les usages du foyer.', 'avantages' => ['Très haut débit', 'Visioconférence stable', 'Streaming 4K']],
+    ['id' => 4, 'nom_offre' => 'Fibre 300 Méga', 'technologie' => 'Fibre', 'debit' => 300, 'prix' => 79.9, 'engagement' => '12 mois', 'installation' => 'Fibre incluse', 'ideal_pour' => 'Familles nombreuses et gaming', 'description' => 'La performance pour les foyers très connectés.', 'avantages' => ['Gaming faible latence', 'Nombreux appareils', 'Téléchargements rapides']],
+    ['id' => 5, 'nom_offre' => 'Fibre Premium 500 Méga', 'technologie' => 'Fibre', 'debit' => 500, 'prix' => 99.9, 'engagement' => '12 mois', 'installation' => 'Prioritaire', 'ideal_pour' => 'Usages intensifs et professionnels', 'description' => 'La puissance maximale sans compromis.', 'avantages' => ['Débit premium', 'Foyer ultra-connecté', 'Support prioritaire']],
+];
+

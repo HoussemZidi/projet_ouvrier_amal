@@ -1,0 +1,288 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Architecture TT Smart Choice</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #17243a; font-size: 10.5pt; line-height: 1.55; margin: 0; }
+h1 { color: #0056a6; font-size: 25pt; border-bottom: 5px solid #ffd200; padding-bottom: 10px; margin: 0 0 24px; }
+h2 { color: #0056a6; font-size: 16pt; margin: 25px 0 10px; break-after: avoid; }
+h3 { color: #003b73; font-size: 12.5pt; margin: 18px 0 7px; break-after: avoid; }
+p { margin: 6px 0 10px; }
+ul, ol { margin: 6px 0 12px; padding-left: 24px; } li { margin: 3px 0; }
+code { font-family: Consolas, monospace; background: #eef4f9; color: #003b73; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f4f7fb; border-left: 4px solid #0056a6; padding: 13px; border-radius: 5px; white-space: pre-wrap; break-inside: avoid; font-size: 8.5pt; }
+pre code { padding: 0; background: transparent; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; break-inside: avoid; }
+th { background: #0056a6; color: white; text-align: left; }
+th, td { border: 1px solid #ccd8e5; padding: 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #f4f7fb; } strong { color: #003b73; }
+</style></head><body><h1>Architecture du projet TT Smart Choice</h1>
+<h2>1. Présentation générale</h2>
+<p>TT Smart Choice est une application web qui aide un client à choisir une offre Internet selon son budget, le nombre d'utilisateurs, ses appareils et ses habitudes de consommation.</p>
+<p>Le projet utilise les technologies suivantes :</p>
+<ul>
+<li>HTML généré par PHP pour la structure des pages ;</li>
+<li>CSS pour le design et l'adaptation aux différentes tailles d'écran ;</li>
+<li>JavaScript pour les interactions et les appels aux API ;</li>
+<li>PHP pour le traitement du questionnaire et du formulaire de contact ;</li>
+<li>MySQL pour conserver les offres et les demandes des clients ;</li>
+<li>des données PHP locales lorsque MySQL n'est pas disponible.</li>
+</ul>
+<h2>2. Arborescence</h2>
+<pre><code class="language-text">Stage Ouvrier/
+│
+├── index.php
+├── README.md
+├── ARCHITECTURE.md
+├── database.sql
+├── .env.example
+│
+├── api/
+│   ├── recommend.php
+│   └── contact.php
+│
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+│
+├── config/
+│   └── bootstrap.php
+│
+├── data/
+│   └── offers.php
+│
+└── storage/
+    └── contacts.jsonl    (créé automatiquement si nécessaire)
+</code></pre>
+<h2>3. Rôle de chaque fichier</h2>
+<h3><code>index.php</code></h3>
+<p>Il s'agit de la page principale et du point d'entrée de l'application.</p>
+<p>Ce fichier contient :</p>
+<ul>
+<li>l'en-tête et la navigation ;</li>
+<li>la bannière d'accueil ;</li>
+<li>la section « Comment ça fonctionne ? » ;</li>
+<li>le questionnaire interactif ;</li>
+<li>l'emplacement du résultat personnalisé ;</li>
+<li>les cartes des offres Internet ;</li>
+<li>le tableau de comparaison ;</li>
+<li>la FAQ ;</li>
+<li>le formulaire de contact ;</li>
+<li>le pied de page.</li>
+</ul>
+<p>Le fichier récupère aussi la liste des offres grâce à la fonction <code>offers()</code> afin de générer automatiquement les cartes des offres.</p>
+<p>Lors de l'intégration du design Figma, ce fichier doit être modifié pour adapter la structure visuelle des sections.</p>
+<h3><code>assets/css/style.css</code></h3>
+<p>Ce fichier contient toute la présentation graphique de l'application :</p>
+<ul>
+<li>couleurs et variables graphiques ;</li>
+<li>typographie ;</li>
+<li>navigation ;</li>
+<li>bannière principale ;</li>
+<li>cartes et boutons ;</li>
+<li>questionnaire ;</li>
+<li>page de résultat ;</li>
+<li>catalogue et tableau comparatif ;</li>
+<li>FAQ et formulaire de contact ;</li>
+<li>animations ;</li>
+<li>règles responsive pour mobile et tablette.</li>
+</ul>
+<p>Ce sera le fichier principal à modifier pour appliquer les couleurs, dimensions, espacements et composants du design Figma.</p>
+<h3><code>assets/js/app.js</code></h3>
+<p>Ce fichier gère les interactions dans le navigateur :</p>
+<ul>
+<li>ouverture et fermeture du menu mobile ;</li>
+<li>animations d'apparition des sections ;</li>
+<li>navigation entre les six questions ;</li>
+<li>validation des réponses ;</li>
+<li>envoi du questionnaire à l'API PHP ;</li>
+<li>affichage dynamique de la recommandation ;</li>
+<li>sélection de deux ou trois offres ;</li>
+<li>construction du tableau comparatif ;</li>
+<li>envoi du formulaire de contact.</li>
+</ul>
+<p>Il communique avec le serveur grâce à la fonction JavaScript <code>fetch()</code>.</p>
+<h3><code>api/recommend.php</code></h3>
+<p>Cette API reçoit les réponses au questionnaire au format JSON.</p>
+<p>Son rôle est de :</p>
+<ol>
+<li>vérifier que toutes les réponses obligatoires sont présentes ;</li>
+<li>estimer le débit nécessaire ;</li>
+<li>estimer la consommation mensuelle en Go ;</li>
+<li>attribuer un score à chaque offre ;</li>
+<li>choisir la meilleure offre ;</li>
+<li>retourner deux offres alternatives ;</li>
+<li>expliquer la recommandation.</li>
+</ol>
+<p>La réponse est envoyée à <code>app.js</code> au format JSON.</p>
+<h3><code>api/contact.php</code></h3>
+<p>Cette API traite le formulaire de contact.</p>
+<p>Elle :</p>
+<ul>
+<li>vérifie le nom, l'adresse email, le téléphone et le message ;</li>
+<li>enregistre la demande dans MySQL lorsque la base est disponible ;</li>
+<li>utilise <code>storage/contacts.jsonl</code> comme solution de secours sans MySQL ;</li>
+<li>retourne un message de réussite ou d'erreur à l'interface.</li>
+</ul>
+<h3><code>config/bootstrap.php</code></h3>
+<p>Ce fichier centralise la configuration et les fonctions communes du backend.</p>
+<p>Il contient :</p>
+<ul>
+<li>le chargement des variables du fichier <code>.env</code> ;</li>
+<li>la connexion à MySQL avec PDO ;</li>
+<li>la fonction <code>offers()</code> qui récupère les offres ;</li>
+<li>le passage automatique aux données locales si MySQL est indisponible ;</li>
+<li>la fonction <code>jsonResponse()</code> utilisée par les API.</li>
+</ul>
+<p>Les autres fichiers PHP l'importent pour éviter de répéter le même code.</p>
+<h3><code>data/offers.php</code></h3>
+<p>Ce fichier contient les offres de démonstration sous forme de tableau PHP.</p>
+<p>Il permet à l'application de fonctionner sans serveur MySQL. Il est utilisé automatiquement lorsque la connexion à la base échoue.</p>
+<p>Chaque offre comporte notamment :</p>
+<ul>
+<li>un identifiant ;</li>
+<li>un nom ;</li>
+<li>une technologie ;</li>
+<li>un débit ;</li>
+<li>un prix ;</li>
+<li>une durée d'engagement ;</li>
+<li>des informations d'installation ;</li>
+<li>un profil d'utilisateur ;</li>
+<li>une description ;</li>
+<li>une liste d'avantages.</li>
+</ul>
+<h3><code>database.sql</code></h3>
+<p>Ce script prépare la base MySQL du projet.</p>
+<p>Il :</p>
+<ul>
+<li>crée la base <code>tt_smart_choice</code> ;</li>
+<li>crée la table <code>offres</code> ;</li>
+<li>crée la table <code>contacts</code> ;</li>
+<li>ajoute les offres de démonstration.</li>
+</ul>
+<p>Il doit être importé dans MySQL avant d'utiliser la base de données réelle.</p>
+<h3><code>.env.example</code></h3>
+<p>Ce fichier est un modèle de configuration pour MySQL.</p>
+<p>Il contient les paramètres attendus :</p>
+<pre><code class="language-env">DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=tt_smart_choice
+DB_USER=root
+DB_PASS=
+</code></pre>
+<p>Pour activer MySQL, il faut copier ce fichier sous le nom <code>.env</code>, puis renseigner les véritables identifiants. Le fichier <code>.env</code> ne doit pas être publié lorsqu'il contient un mot de passe.</p>
+<h3><code>storage/contacts.jsonl</code></h3>
+<p>Ce fichier est créé automatiquement après le premier envoi du formulaire si MySQL n'est pas disponible.</p>
+<p>Chaque ligne contient une demande de contact au format JSON. Il s'agit d'une solution locale de secours, et non du stockage conseillé pour la production.</p>
+<h3><code>README.md</code></h3>
+<p>Ce document explique rapidement comment installer, configurer et lancer le projet.</p>
+<h3><code>ARCHITECTURE.md</code></h3>
+<p>Le présent document décrit l'organisation générale du projet et le rôle de ses composants.</p>
+<h2>4. Circulation des données</h2>
+<h3>Recommandation d'une offre</h3>
+<pre><code class="language-text">Utilisateur
+    ↓ répond au questionnaire
+index.php + app.js
+    ↓ requête JSON avec fetch()
+api/recommend.php
+    ↓ charge les offres
+config/bootstrap.php
+    ↓
+MySQL ou data/offers.php
+    ↓ calcul et classement
+api/recommend.php
+    ↓ réponse JSON
+app.js
+    ↓
+Affichage de la recommandation dans index.php
+</code></pre>
+<h3>Envoi du formulaire de contact</h3>
+<pre><code class="language-text">Utilisateur
+    ↓ remplit le formulaire
+app.js
+    ↓ requête JSON
+api/contact.php
+    ↓
+MySQL ou storage/contacts.jsonl
+    ↓
+Message de confirmation dans la page
+</code></pre>
+<h2>5. Organisation des responsabilités</h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Responsabilité principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.php</code></td>
+<td>Structure et contenu visible</td>
+</tr>
+<tr>
+<td><code>style.css</code></td>
+<td>Design, animations et responsive</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>Interactions côté utilisateur</td>
+</tr>
+<tr>
+<td><code>api/recommend.php</code></td>
+<td>Calcul de la recommandation</td>
+</tr>
+<tr>
+<td><code>api/contact.php</code></td>
+<td>Traitement des demandes de contact</td>
+</tr>
+<tr>
+<td><code>bootstrap.php</code></td>
+<td>Configuration et accès aux données</td>
+</tr>
+<tr>
+<td><code>offers.php</code></td>
+<td>Données locales de démonstration</td>
+</tr>
+<tr>
+<td><code>database.sql</code></td>
+<td>Structure de la base MySQL</td>
+</tr>
+</tbody>
+</table>
+<p>Cette séparation facilite la maintenance : une modification graphique ne doit normalement pas changer le moteur de recommandation, et une modification de l'algorithme ne doit pas casser le design.</p>
+<h2>6. Intégration du design Figma</h2>
+<p>Pour appliquer un design Figma au projet :</p>
+<ol>
+<li>exporter les logos, icônes et illustrations en SVG, PNG ou WebP ;</li>
+<li>les placer dans un nouveau dossier <code>assets/images/</code> ;</li>
+<li>adapter la structure des composants dans <code>index.php</code> ;</li>
+<li>reproduire les couleurs, polices, espacements et dimensions dans <code>style.css</code> ;</li>
+<li>conserver les noms et attributs utilisés par <code>app.js</code>, ou les mettre à jour avec précaution ;</li>
+<li>vérifier les versions ordinateur, tablette et mobile ;</li>
+<li>tester à nouveau le questionnaire, la comparaison et le formulaire.</li>
+</ol>
+<p>Les identifiants suivants sont liés au JavaScript et ne doivent pas être supprimés sans modifier également <code>app.js</code> :</p>
+<ul>
+<li><code>quizForm</code>, <code>prevBtn</code>, <code>nextBtn</code> et <code>quizError</code> ;</li>
+<li><code>analyzing</code>, <code>resultats</code> et <code>resultContent</code> ;</li>
+<li><code>compareBar</code>, <code>compareCount</code>, <code>showCompare</code> et <code>compareTable</code> ;</li>
+<li><code>contactForm</code> et <code>contactStatus</code>.</li>
+</ul>
+<h2>7. Lancement du projet</h2>
+<p>Depuis le dossier du projet :</p>
+<pre><code class="language-powershell">php -S localhost:8000
+</code></pre>
+<p>L'application est ensuite accessible à l'adresse :</p>
+<pre><code class="language-text">http://localhost:8000
+</code></pre>
+<h2>8. Améliorations possibles</h2>
+<ul>
+<li>ajouter un espace d'administration pour gérer les offres ;</li>
+<li>récupérer les offres officielles depuis une base actualisée ;</li>
+<li>vérifier l'éligibilité Fibre selon l'adresse du client ;</li>
+<li>envoyer les demandes de contact par email ;</li>
+<li>ajouter des tests automatisés ;</li>
+<li>protéger les formulaires avec un jeton CSRF et un système anti-spam ;</li>
+<li>séparer les sections en composants PHP lorsque le projet grandira.</li>
+</ul></body></html>
